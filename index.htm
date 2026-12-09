@@ -14,7 +14,7 @@
     <div class="space-x-6 text-sm text-slate-300">
       <a href="#demo" class="hover:text-white">Live Playground</a>
       <a href="#pricing" class="hover:text-white">Pricing</a>
-      <a href="https://ai-guardrail-api-icbs.onrender.com/docs" target="_blank" class="text-emerald-400 hover:underline">API Docs</a>
+      <a href="https://ai-guardrail-api-1cbx.onrender.com/docs" target="_blank" class="text-emerald-400 hover:underline">API Docs</a>
     </div>
   </nav>
 
@@ -90,7 +90,7 @@
             <li>&#10003; Shared demo key: <code class="text-emerald-400">sk-demo-free-tier</code></li>
           </ul>
         </div>
-        <a href="https://ai-guardrail-api-icbs.onrender.com/docs" target="_blank" class="block text-center py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg font-semibold text-sm">Start Free</a>
+        <a href="https://ai-guardrail-api-1cbx.onrender.com/docs" target="_blank" class="block text-center py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg font-semibold text-sm">Start Free</a>
       </div>
 
       <!-- Pro Tier -->
@@ -106,7 +106,6 @@
             <li>&#10003; Priority email support</li>
           </ul>
         </div>
-        <!-- BURAYA GUMROAD VEYA LEMONSQUEEZY ODEME LINKINI KOYACAKSIN -->
         <a href="https://gumroad.com" target="_blank" class="block text-center py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg font-bold text-sm">Buy Pro Key &rarr;</a>
       </div>
 
@@ -122,7 +121,6 @@
             <li>&#10003; Commercial license</li>
           </ul>
         </div>
-        <!-- BURAYA GUMROAD VEYA LEMONSQUEEZY ODEME LINKINI KOYACAKSIN -->
         <a href="https://gumroad.com" target="_blank" class="block text-center py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg font-semibold text-sm">Buy License &rarr;</a>
       </div>
     </div>
@@ -133,7 +131,7 @@
   </footer>
 
   <script>
-    const API_URL = "https://ai-guardrail-api-icbs.onrender.com/v1/guard";
+    const API_URL = "https://ai-guardrail-api-1cbx.onrender.com/v1/guard";
 
     function fillSafe() {
       document.getElementById("promptInput").value = "Summarize quarterly revenue growth for 2026.";
@@ -166,6 +164,11 @@
             endpoint: ""
           })
         });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+        }
+
         const data = await res.json();
         box.className = data.safe ? "text-emerald-400" : "text-rose-400";
         box.innerText = JSON.stringify(data, null, 2);
