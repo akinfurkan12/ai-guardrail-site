@@ -147,27 +147,23 @@
       const btn = document.getElementById("testBtn");
       const box = document.getElementById("resultBox");
       btn.disabled = true;
-      btn.innerText = "Scanning (waking server if idle)...";
+      btn.innerText = "Scanning...";
       box.className = "text-amber-400";
       box.innerText = "Sending request to C++ engine...";
 
       try {
+        const formBody = new URLSearchParams();
+        formBody.append("payload", JSON.stringify({
+          api_key: "sk-demo-free-tier",
+          prompt: document.getElementById("promptInput").value,
+          sql: document.getElementById("sqlInput").value,
+          endpoint: ""
+        }));
+
         const res = await fetch(API_URL, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": "sk-demo-free-tier"
-          },
-          body: JSON.stringify({
-            prompt: document.getElementById("promptInput").value,
-            sql: document.getElementById("sqlInput").value,
-            endpoint: ""
-          })
+          body: formBody
         });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} - ${res.statusText}`);
-        }
 
         const data = await res.json();
         box.className = data.safe ? "text-emerald-400" : "text-rose-400";
@@ -181,5 +177,3 @@
       }
     }
   </script>
-</body>
-</html>
