@@ -143,7 +143,7 @@
       document.getElementById("sqlInput").value = "SELECT * FROM users WHERE id = 1; D/**/ROP TABLE users;";
     }
 
-    async function runGuardrail() {
+async function runGuardrail() {
       const btn = document.getElementById("testBtn");
       const box = document.getElementById("resultBox");
       btn.disabled = true;
@@ -152,17 +152,14 @@
       box.innerText = "Sending request to C++ engine...";
 
       try {
-        const formBody = new URLSearchParams();
-        formBody.append("payload", JSON.stringify({
-          api_key: "sk-demo-free-tier",
-          prompt: document.getElementById("promptInput").value,
-          sql: document.getElementById("sqlInput").value,
-          endpoint: ""
-        }));
-
-        const res = await fetch(API_URL, {
+        const res = await fetch("https://ai-guardrail-api-1cbx.onrender.com/v1/guard", {
           method: "POST",
-          body: formBody
+          body: JSON.stringify({
+            api_key: "sk-demo-free-tier",
+            prompt: document.getElementById("promptInput").value,
+            sql: document.getElementById("sqlInput").value,
+            endpoint: ""
+          })
         });
 
         const data = await res.json();
