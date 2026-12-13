@@ -152,15 +152,29 @@ async function runGuardrail() {
       box.innerText = "Sending request to C++ engine...";
 
       try {
-        const res = await fetch("https://ai-guardrail-api-1cbx.onrender.com/v1/guard", {
-          method: "POST",
-          body: JSON.stringify({
-            api_key: "sk-demo-free-tier",
-            prompt: document.getElementById("promptInput").value,
-            sql: document.getElementById("sqlInput").value,
-            endpoint: ""
-          })
-        });
+        
+const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        api_key: "sk-demo-free-tier",
+        prompt: document.getElementById("promptInput").value,
+        sql: document.getElementById("sqlInput").value,
+        endpoint: ""
+    })
+});
+
+const data = await res.json();
+
+if (!res.ok) {
+    throw new Error(data.detail || `HTTP ${res.status}`);
+}
+
+box.className = data.safe ? "text-emerald-400" : "text-rose-400";
+box.innerText = JSON.stringify(data, null, 2);
+
 
         const data = await res.json();
         box.className = data.safe ? "text-emerald-400" : "text-rose-400";
