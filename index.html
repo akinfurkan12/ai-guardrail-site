@@ -176,9 +176,6 @@ box.className = data.safe ? "text-emerald-400" : "text-rose-400";
 box.innerText = JSON.stringify(data, null, 2);
 
 
-        const data = await res.json();
-        box.className = data.safe ? "text-emerald-400" : "text-rose-400";
-        box.innerText = JSON.stringify(data, null, 2);
       } catch (err) {
         box.className = "text-rose-400";
         box.innerText = "Connection error: " + err.message;
